@@ -1,3 +1,8 @@
+---
+title: On-Prem Connector
+nav_order: 2
+---
+
 # Cyngular On-Prem Connector
 
 ## Download

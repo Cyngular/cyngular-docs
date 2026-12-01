@@ -1,3 +1,15 @@
 title: Cyngular Docs
 description: Integration guides for Cyngular
-theme: jekyll-theme-minimal
+remote_theme: just-the-docs/just-the-docs@v0.10.1
+
+plugins:
+  - jekyll-remote-theme
+  - jekyll-readme-index
+  - jekyll-seo-tag
+
+color_scheme: light
+search_enabled: true
+heading_anchors: true
+back_to_top: true
+back_to_top_text: "Back to top"
+footer_content: "© 2026 Cyngular Security. All rights reserved."

@@ -1,3 +1,8 @@
+---
+title: On-Prem Windows Event Logs
+nav_order: 3
+---
+
 # Cyngular On-Prem Windows Event Logs
 
 Integration guide for collecting Windows Event Logs with Cyngular On-Prem.

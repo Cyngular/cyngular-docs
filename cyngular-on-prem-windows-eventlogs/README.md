@@ -1,6 +1,7 @@
 ---
 title: On-Prem Windows Event Logs
 nav_order: 3
+permalink: /cyngular-on-prem-windows-eventlogs/
 ---
 
 # Cyngular On-Prem Windows Event Logs

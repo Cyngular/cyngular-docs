@@ -1,6 +1,7 @@
 ---
 title: On-Prem Connector
 nav_order: 2
+permalink: /cyngular-on-prem-connector/
 ---
 
 # Cyngular On-Prem Connector

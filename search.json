@@ -1,0 +1,32 @@
+---
+layout: null
+permalink: /search.json
+---
+{%- capture nl %}
+{% endcapture -%}
+{%- assign split_token = nl | append: "## " -%}
+{%- assign pages = site.html_pages | where_exp: "p", "p.nav_order" | sort: "nav_order" -%}
+{%- assign first = true -%}
+[
+{%- for p in pages -%}
+  {%- assign content = nl | append: p.content -%}
+  {%- assign sections = content | split: split_token -%}
+  {%- for s in sections -%}
+    {%- if forloop.first -%}
+      {%- assign heading = "" -%}
+      {%- assign anchor = "" -%}
+      {%- assign body = s -%}
+    {%- else -%}
+      {%- assign lines = s | split: nl -%}
+      {%- assign heading = lines.first | strip -%}
+      {%- assign anchor = heading | slugify | prepend: "#" -%}
+      {%- assign body = s | remove_first: lines.first -%}
+    {%- endif -%}
+    {%- assign text = body | markdownify | strip_html | normalize_whitespace | strip -%}
+    {%- if text == "" and heading == "" -%}{%- continue -%}{%- endif -%}
+    {%- unless first -%},{%- endunless -%}
+    {%- assign first = false %}
+  {"title": {{ p.title | jsonify }}, "heading": {{ heading | jsonify }}, "url": {{ p.url | relative_url | append: anchor | jsonify }}, "text": {{ text | jsonify }}}
+  {%- endfor -%}
+{%- endfor %}
+]

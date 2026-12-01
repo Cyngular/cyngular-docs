@@ -10,6 +10,10 @@ _TODO: Describe what this integration does and when to use it._
 
 _TODO: List requirements (permissions, network access, supported OS, etc.)._
 
+## Download
+
+[Download the Cyngular On-Prem Connector agent (example)](downloads/cyngular-connector-example.exe)
+
 ## Installation Instructions
 
 _TODO: Add step-by-step installation instructions._

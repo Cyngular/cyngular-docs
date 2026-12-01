@@ -1,20 +1,18 @@
 title: Cyngular Docs
 description: Integration guides for Cyngular
-remote_theme: just-the-docs/just-the-docs@v0.10.1
+company: Cyngular Security
 
 plugins:
-  - jekyll-remote-theme
-  - jekyll-readme-index
   - jekyll-seo-tag
 
-color_scheme: light
-search_enabled: true
-heading_anchors: true
-back_to_top: true
-back_to_top_text: "Back to top"
-footer_content: "© 2026 Cyngular Security. All rights reserved."
+markdown: kramdown
+kramdown:
+  input: GFM
+  syntax_highlighter: rouge
 
 defaults:
+  - scope: { path: "" }
+    values: { layout: "default" }
   - scope: { path: "README.md" }
     values: { title: "Home", nav_order: 1, permalink: "/" }
   - scope: { path: "cyngular-on-prem-connector/README.md" }

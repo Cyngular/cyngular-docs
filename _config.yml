@@ -13,3 +13,11 @@ heading_anchors: true
 back_to_top: true
 back_to_top_text: "Back to top"
 footer_content: "© 2026 Cyngular Security. All rights reserved."
+
+defaults:
+  - scope: { path: "README.md" }
+    values: { title: "Home", nav_order: 1, permalink: "/" }
+  - scope: { path: "cyngular-on-prem-connector/README.md" }
+    values: { title: "On-Prem Connector", nav_order: 2, permalink: "/cyngular-on-prem-connector/" }
+  - scope: { path: "cyngular-on-prem-windows-eventlogs/README.md" }
+    values: { title: "On-Prem Windows Event Logs", nav_order: 3, permalink: "/cyngular-on-prem-windows-eventlogs/" }

@@ -1,14 +1,6 @@
----
-title: Home
-nav_order: 1
-permalink: /
----
-
 # Cyngular Docs
-{: .fs-9 }
 
 Integration guides for Cyngular.
-{: .fs-6 .fw-300 }
 
 ## Integrations
 

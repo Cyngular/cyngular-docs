@@ -19,3 +19,22 @@ html[data-theme="dark"] .theme-toggle .icon-sun { display: block; }
 html[data-theme="dark"] .theme-toggle .icon-moon { display: none; }
 
 table code { white-space: nowrap; font-size: 0.75em; }
+
+// Brand header
+.site-title {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+.brand-logo {
+  height: 32px;
+  width: auto;
+}
+.brand-text {
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+.brand-sub {
+  font-weight: 400;
+  opacity: 0.6;
+}

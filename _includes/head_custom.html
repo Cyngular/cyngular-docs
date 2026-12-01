@@ -1,13 +1,13 @@
+<link rel="icon" type="image/png" href="{{ '/assets/images/favicon.png' | relative_url }}">
 <script>
   (function () {
     var saved = null;
     try { saved = localStorage.getItem('cyngular-theme'); } catch (e) {}
-    var dark = saved ? saved === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
     window.cyngularSetTheme = function (theme) {
       var link = document.querySelector('link[rel="stylesheet"][href*="just-the-docs-"]');
       if (link) link.href = link.href.replace(/just-the-docs-[a-z]+\.css/, 'just-the-docs-' + (theme === 'dark' ? 'dark' : 'default') + '.css');
       document.documentElement.setAttribute('data-theme', theme);
     };
-    window.cyngularSetTheme(dark ? 'dark' : 'light');
+    window.cyngularSetTheme(saved === 'dark' ? 'dark' : 'light');
   })();
 </script>

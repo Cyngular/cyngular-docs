@@ -626,3 +626,34 @@ a:hover { text-decoration: underline; text-underline-offset: 3px; }
   .pager { grid-template-columns: 1fr; }
   .pager-next { grid-column: 1; }
 }
+
+/* ---------- Polish ---------- */
+/* Inline code that wraps keeps a clean box on each line */
+.prose code {
+  -webkit-box-decoration-break: clone;
+          box-decoration-break: clone;
+}
+
+/* Code block spacing is owned by the wrapper */
+.prose div.highlight, .prose figure.highlight { margin: 0; }
+.code-wrap { margin: 0 0 20px; }
+.code-wrap > pre { margin: 0; }
+
+/* Fade on the right edge when a code block scrolls horizontally */
+.code-wrap.is-scrollable::after {
+  content: "";
+  position: absolute;
+  top: 1px;
+  right: 1px;
+  bottom: 1px;
+  width: 56px;
+  border-radius: 0 9px 9px 0;
+  background: linear-gradient(to right, transparent, var(--bg-code) 85%);
+  pointer-events: none;
+  transition: opacity .15s;
+}
+.code-wrap.is-scrollable.at-end::after { opacity: 0; }
+.code-wrap .copy-btn { z-index: 1; }
+
+/* Collapsible TOC: only the current section's sub-items are shown */
+.toc-list li.is-collapsed { display: none; }

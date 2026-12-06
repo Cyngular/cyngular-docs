@@ -290,3 +290,48 @@
     wrap.appendChild(label);
   });
 })();
+
+// ---------- Polish: collapsible TOC + code scroll fade ----------
+(function () {
+  // Collapsible TOC (only on long pages)
+  var list = document.querySelector('[data-toc] .toc-list');
+  if (list && list.querySelectorAll('.toc-h3').length > 8) {
+    var items = Array.prototype.slice.call(list.children);
+    var parentOf = [];
+    var lastH2 = -1;
+    items.forEach(function (li, i) {
+      if (li.classList.contains('toc-h2')) lastH2 = i;
+      parentOf[i] = li.classList.contains('toc-h2') ? i : lastH2;
+    });
+    function sync() {
+      var cur = list.querySelector('a.is-current');
+      var curIdx = cur ? items.indexOf(cur.parentNode) : 0;
+      var section = parentOf[curIdx];
+      items.forEach(function (li, i) {
+        li.classList.toggle('is-collapsed', li.classList.contains('toc-h3') && parentOf[i] !== section);
+      });
+    }
+    var pending = false;
+    window.addEventListener('scroll', function () {
+      if (!pending) { pending = true; requestAnimationFrame(function () { pending = false; sync(); }); }
+    }, { passive: true });
+    sync();
+  }
+
+  // Fade on the right edge of horizontally scrollable code blocks
+  var wraps = document.querySelectorAll('.prose .code-wrap');
+  function check(wrap) {
+    var pre = wrap.querySelector('pre');
+    var scrollable = pre.scrollWidth > pre.clientWidth + 1;
+    wrap.classList.toggle('is-scrollable', scrollable);
+    wrap.classList.toggle('at-end', scrollable && pre.scrollLeft + pre.clientWidth >= pre.scrollWidth - 2);
+  }
+  wraps.forEach(function (wrap) {
+    var pre = wrap.querySelector('pre');
+    if (!pre) return;
+    pre.addEventListener('scroll', function () { check(wrap); }, { passive: true });
+    check(wrap);
+  });
+  window.addEventListener('resize', function () { wraps.forEach(check); });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { wraps.forEach(check); });
+})();

@@ -170,3 +170,123 @@
   });
   input.addEventListener('focus', function () { if (input.value.trim() && panel.innerHTML) panel.hidden = false; });
 })();
+
+// ---------- Page enhancements (visual only) ----------
+(function () {
+  var prose = document.querySelector('.prose');
+  if (!prose) return;
+  var headings = Array.prototype.slice.call(prose.querySelectorAll('h2[id], h3[id]'));
+
+  // "On this page" table of contents (built from the original heading text)
+  var toc = document.querySelector('[data-toc]');
+  if (toc && headings.length >= 3) {
+    var list = toc.querySelector('.toc-list');
+    headings.forEach(function (h) {
+      var li = document.createElement('li');
+      li.className = 'toc-' + h.tagName.toLowerCase();
+      var a = document.createElement('a');
+      a.href = '#' + h.id;
+      a.textContent = h.textContent.trim();
+      li.appendChild(a);
+      list.appendChild(li);
+    });
+    toc.hidden = false;
+
+    var links = list.querySelectorAll('a');
+    var ticking = false;
+    function spy() {
+      ticking = false;
+      var current = 0;
+      for (var i = 0; i < headings.length; i++) {
+        if (headings[i].getBoundingClientRect().top < 140) current = i; else break;
+      }
+      links.forEach(function (a, i) { a.classList.toggle('is-current', i === current); });
+    }
+    window.addEventListener('scroll', function () {
+      if (!ticking) { ticking = true; requestAnimationFrame(spy); }
+    }, { passive: true });
+    spy();
+  }
+
+  // Step badges + "Run on" tags
+  var part = null;
+  headings.forEach(function (h) {
+    if (h.tagName === 'H2') {
+      var t = h.textContent;
+      part = /^Part \d+/i.test(t) ? (/Domain Controller/i.test(t) ? 'dc' : /Collector/i.test(t) ? 'collector' : null) : null;
+      return;
+    }
+    var m = h.textContent.match(/^\s*Step\s+(\d+)\s*[:\-–—]\s*(.+)$/i);
+    if (!m) return;
+    h.classList.add('step');
+    h.innerHTML = '';
+    var num = document.createElement('span');
+    num.className = 'step-num';
+    num.textContent = m[1];
+    var title = document.createElement('span');
+    title.textContent = m[2];
+    h.appendChild(num);
+    h.appendChild(title);
+    if (part) {
+      var tag = document.createElement('span');
+      tag.className = 'run-on run-' + part;
+      tag.textContent = 'Run on: ' + (part === 'dc' ? 'Domain Controller' : 'Collector');
+      h.appendChild(tag);
+    }
+  });
+
+  // Hover "#" anchor links on headings
+  headings.forEach(function (h) {
+    var a = document.createElement('a');
+    a.className = 'heading-anchor';
+    a.href = '#' + h.id;
+    a.setAttribute('aria-label', 'Link to this section');
+    a.textContent = '#';
+    h.appendChild(a);
+  });
+
+  // Callouts: Important / Warning vs Note / Tip
+  prose.querySelectorAll('blockquote').forEach(function (bq) {
+    var s = bq.querySelector('p:first-child > strong:first-child');
+    if (!s) return;
+    var t = s.textContent.trim().toLowerCase();
+    if (/^(important|warning|caution)/.test(t)) bq.classList.add('callout', 'callout-warning');
+    else if (/^(note|tip|info)/.test(t)) bq.classList.add('callout', 'callout-note');
+  });
+
+  // Inline labels: Purpose / Verification / Expected result / ...
+  var labelTypes = [
+    [/^(verification|expected result|resolution|end state)/i, 'label-success'],
+    [/^(symptom|diagnosis)/i, 'label-warning'],
+    [/^(purpose|goal|high-level flow|why)/i, 'label-info']
+  ];
+  prose.querySelectorAll('p > strong:first-child').forEach(function (s) {
+    var p = s.parentNode;
+    if (p.closest('blockquote, td, th, li')) return;
+    if (p.firstChild !== s) return;
+    var t = s.textContent.trim();
+    if (!/:$/.test(t) && !/^why .+\?$/i.test(t)) return;
+    for (var i = 0; i < labelTypes.length; i++) {
+      if (labelTypes[i][0].test(t)) {
+        p.classList.add('labeled');
+        s.classList.add('label', labelTypes[i][1]);
+        s.textContent = t.replace(/:$/, '');
+        return;
+      }
+    }
+  });
+
+  // Code block language labels
+  var langNames = { powershell: 'PowerShell', ps1: 'PowerShell', xml: 'XML', bash: 'Bash', shell: 'Shell', sh: 'Shell', json: 'JSON', yaml: 'YAML', cmd: 'CMD', batch: 'CMD' };
+  prose.querySelectorAll('.code-wrap').forEach(function (wrap) {
+    var host = wrap.closest('[class*="language-"]');
+    if (!host) return;
+    var m = host.className.match(/language-([\w-]+)/);
+    if (!m || !langNames[m[1]]) return;
+    var label = document.createElement('span');
+    label.className = 'code-lang';
+    label.textContent = langNames[m[1]];
+    wrap.classList.add('has-lang');
+    wrap.appendChild(label);
+  });
+})();

@@ -156,7 +156,7 @@ a:hover { text-decoration: underline; text-underline-offset: 3px; }
   scroll-margin-top: calc(var(--topbar-h) + 16px);
 }
 .prose h1 { font-size: 34px; font-weight: 700; margin: 0 0 12px; }
-.prose h1 + p { font-size: 18px; color: var(--text-muted); margin-top: 0; }
+.prose h1 + p { font-size: 15px; color: var(--text-muted); margin-top: 0; }
 .prose h2 {
   font-size: 22px;
   font-weight: 650;

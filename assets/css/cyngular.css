@@ -710,7 +710,7 @@ a:hover { text-decoration: underline; text-underline-offset: 3px; }
 /* Labeled paragraphs: label column + text column */
 .prose p.labeled {
   display: grid;
-  grid-template-columns: 122px minmax(0, 1fr);
+  grid-template-columns: 136px minmax(0, 1fr);
   column-gap: 14px;
   align-items: baseline;
 }

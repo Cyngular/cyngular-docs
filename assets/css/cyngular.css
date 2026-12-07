@@ -724,3 +724,47 @@ a:hover { text-decoration: underline; text-underline-offset: 3px; }
   .step-block { padding-left: 38px; }
 }
 .prose .step-block > h3.step { position: static; }
+
+/* Stepper-style numbered procedures (same look as step blocks) */
+.prose ol.ol-steps {
+  list-style: none;
+  counter-reset: step;
+  padding-left: 0;
+  margin: 16px 0 20px;
+}
+.prose ol.ol-steps > li {
+  position: relative;
+  counter-increment: step;
+  padding: 0 0 22px 44px;
+  margin: 0;
+}
+.prose ol.ol-steps > li:last-child { padding-bottom: 4px; }
+.prose ol.ol-steps > li::marker { content: none; }
+.prose ol.ol-steps > li::before {
+  content: counter(step);
+  position: absolute;
+  left: 0;
+  top: -1px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--brand-indigo);
+  color: #fff;
+  font-size: 13.5px;
+  font-weight: 700;
+}
+[data-theme="dark"] .prose ol.ol-steps > li::before { background: #5b4fd6; }
+.prose ol.ol-steps > li:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  left: 13px;
+  top: 33px;
+  bottom: 4px;
+  width: 2px;
+  border-radius: 2px;
+  background: var(--border);
+}
+.prose ol.ol-steps > li > :last-child { margin-bottom: 0; }

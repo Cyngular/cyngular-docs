@@ -367,3 +367,10 @@
   window.addEventListener('resize', function () { wraps.forEach(check); });
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { wraps.forEach(check); });
 })();
+
+// ---------- Numbered procedures outside step blocks use the stepper style ----------
+(function () {
+  document.querySelectorAll('.prose > ol').forEach(function (ol) {
+    ol.classList.add('ol-steps');
+  });
+})();

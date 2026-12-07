@@ -186,7 +186,7 @@
       li.className = 'toc-' + h.tagName.toLowerCase();
       var a = document.createElement('a');
       a.href = '#' + h.id;
-      a.textContent = h.textContent.trim();
+      a.textContent = h.textContent.trim().replace(/^Step\s+(\d+)\s*[:\-–—]\s*/i, '$1. ');
       li.appendChild(a);
       list.appendChild(li);
     });
@@ -214,6 +214,19 @@
     if (h.tagName === 'H2') {
       var t = h.textContent;
       part = /^Part \d+/i.test(t) ? (/Domain Controller/i.test(t) ? 'dc' : /Collector/i.test(t) ? 'collector' : null) : null;
+      var pm = t.match(/^\s*(Part\s+\d+)\s*[:\-–—]\s*(.+)$/i);
+      if (pm) {
+        h.classList.add('part');
+        h.innerHTML = '';
+        var eyebrow = document.createElement('span');
+        eyebrow.className = 'part-eyebrow' + (part ? ' part-' + part : '');
+        eyebrow.textContent = pm[1];
+        var ptitle = document.createElement('span');
+        ptitle.className = 'part-title';
+        ptitle.textContent = pm[2];
+        h.appendChild(eyebrow);
+        h.appendChild(ptitle);
+      }
       return;
     }
     var m = h.textContent.match(/^\s*Step\s+(\d+)\s*[:\-–—]\s*(.+)$/i);
@@ -232,6 +245,20 @@
       tag.className = 'run-on run-' + part;
       tag.textContent = 'Run on: ' + (part === 'dc' ? 'Domain Controller' : 'Collector');
       h.appendChild(tag);
+    }
+  });
+
+  // Group each step heading with its content into a block (stepper layout)
+  prose.querySelectorAll('h3.step').forEach(function (h) {
+    var block = document.createElement('section');
+    block.className = 'step-block';
+    h.parentNode.insertBefore(block, h);
+    var node = h;
+    while (node) {
+      var next = node.nextSibling;
+      block.appendChild(node);
+      node = next;
+      if (node && node.nodeType === 1 && /^H[1-3]$/.test(node.tagName)) break;
     }
   });
 
@@ -271,6 +298,11 @@
         p.classList.add('labeled');
         s.classList.add('label', labelTypes[i][1]);
         s.textContent = t.replace(/:$/, '');
+        var body = document.createElement('span');
+        body.className = 'labeled-body';
+        while (s.nextSibling) body.appendChild(s.nextSibling);
+        if (body.firstChild && body.firstChild.nodeType === 3) body.firstChild.textContent = body.firstChild.textContent.replace(/^\s+/, '');
+        p.appendChild(body);
         return;
       }
     }
